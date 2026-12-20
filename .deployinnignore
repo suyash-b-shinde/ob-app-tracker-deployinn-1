@@ -1,0 +1,13 @@
+# Files that must never be uploaded to Deployinn.
+node_modules/
+.git/
+.angular/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+supabase/tests/.auth-credentials.json
+.DS_Store
