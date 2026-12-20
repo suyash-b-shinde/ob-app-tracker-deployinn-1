@@ -1,0 +1,58 @@
+-- OB APP Tracker: clearly labelled DEMO catalogue listings.
+-- These are sample records, not verified or currently open vacancies.
+-- application_url is intentionally NULL: no real or fake LinkedIn/Naukri links.
+-- Idempotent: re-running does not duplicate or overwrite rows. Never touches user data.
+
+insert into public.jobs
+  (external_job_id, title, company, location, description, source, application_url,
+   work_mode, experience_min, experience_max, salary_text, skills, posted_at, is_demo, is_approved)
+values
+  ('demo-001', 'AI/ML Engineer', 'Demo Analytics Co.', 'Pune',
+   'DEMO LISTING. Build and deploy machine learning models for forecasting and recommendations.',
+   'Other', null, 'Hybrid', 2, 5, 'Not disclosed', array['Python','PyTorch','MLOps','SQL'],
+   now() - interval '2 days', true, true),
+  ('demo-002', 'AI Engineer', 'Demo Robotics Labs', 'Mumbai',
+   'DEMO LISTING. Design AI pipelines for computer vision on the factory floor.',
+   'Other', null, 'On-site', 1, 3, 'Not disclosed', array['Python','OpenCV','Docker'],
+   now() - interval '5 days', true, true),
+  ('demo-003', 'GenAI Engineer', 'Demo Fintech Ltd.', 'Navi Mumbai',
+   'DEMO LISTING. Build retrieval-augmented generation assistants for internal compliance teams.',
+   'Company Website', null, 'Remote', 2, 4, 'Not disclosed', array['LLM','RAG','LangChain','Python'],
+   now() - interval '1 day', true, true),
+  ('demo-004', 'LLM Engineer', 'Demo Health Tech', 'Thane',
+   'DEMO LISTING. Fine-tune and evaluate language models for clinical document summarisation.',
+   'Other', null, 'Hybrid', 3, 6, 'Not disclosed', array['LLM','Fine-tuning','Evaluation','PyTorch'],
+   now() - interval '9 days', true, true),
+  ('demo-005', 'AI Engineer', 'Demo Retail Systems', 'Nagpur',
+   'DEMO LISTING. Ship AI features for demand planning and customer support automation.',
+   'Naukri', null, 'On-site', 1, 4, 'Not disclosed', array['Python','FastAPI','NLP'],
+   now() - interval '3 days', true, true),
+  ('demo-006', 'Machine Learning Engineer', 'Demo Agritech', 'Nashik',
+   'DEMO LISTING. Develop crop-yield prediction models using satellite and sensor data.',
+   'LinkedIn', null, 'On-site', 2, 5, 'Not disclosed', array['Python','Scikit-learn','Spark'],
+   now() - interval '12 days', true, true),
+  ('demo-007', 'GenAI Engineer', 'Demo SaaS Studio', 'Kolhapur',
+   'DEMO LISTING. Prototype multimodal GenAI features for a customer-facing product.',
+   'Referral', null, 'Remote', 0, 2, 'Not disclosed', array['LLM','Prompt engineering','TypeScript'],
+   now() - interval '4 days', true, true),
+  ('demo-008', 'AI/ML Engineer', 'Demo EdTech', 'Chhatrapati Sambhajinagar',
+   'DEMO LISTING. Create adaptive learning models and evaluation dashboards.',
+   'Other', null, 'Hybrid', 1, 3, 'Not disclosed', array['Python','Pandas','Statistics'],
+   now() - interval '6 days', true, true),
+  ('demo-009', 'LLM Engineer', 'Demo Cloud Partners', 'Pune',
+   'DEMO LISTING. Operate LLM inference services with latency and cost targets.',
+   'Company Website', null, 'Hybrid', 3, 7, 'Not disclosed', array['LLM serving','Kubernetes','Python','GPU'],
+   now() - interval '7 days', true, true),
+  ('demo-010', 'AI Engineer', 'Demo Logistics AI', 'Mumbai',
+   'DEMO LISTING. Route optimisation and forecasting with reinforcement learning prototypes.',
+   'Other', null, 'On-site', 2, 4, 'Not disclosed', array['Python','Reinforcement learning','SQL'],
+   now() - interval '10 days', true, true),
+  ('demo-011', 'GenAI Engineer', 'Demo Insurance Analytics', 'Thane',
+   'DEMO LISTING. Automate claims document extraction with LLM-based pipelines.',
+   'Naukri', null, 'Remote', 1, 4, 'Not disclosed', array['LLM','Document AI','Python'],
+   now() - interval '2 days', true, true),
+  ('demo-012', 'AI/ML Engineer', 'Demo Manufacturing Co.', 'Navi Mumbai',
+   'DEMO LISTING. Predictive maintenance models on industrial IoT time-series data.',
+   'LinkedIn', null, 'On-site', 2, 5, 'Not disclosed', array['Python','Time series','MLOps'],
+   now() - interval '8 days', true, true)
+on conflict (external_job_id) do nothing;
